@@ -1,0 +1,41 @@
+[project]
+name = "job-crawler-api"
+version = "0.1.0"
+description = "Job crawler API: FastAPI + RabbitMQ crawl workers + OpenSearch"
+authors = [
+    { name = "Owen", email = "192075106+haohuynhtn2005@users.noreply.github.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "aio-pika>=10.2.3",
+    "asyncpg>=0.32.0",
+    "fastapi>=0.166.0",
+    "httpx>=0.29.0",
+    "opensearch-py[async]>=3.2.0",
+    "pydantic-settings>=2.16.4",
+    "pypdf>=7.3.1",
+    "python-multipart>=0.0.34",
+    "selectolax>=1.0.2",
+    "sqlalchemy[asyncio]>=2.1.10",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]

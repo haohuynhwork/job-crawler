@@ -1,0 +1,13 @@
+# Python
+api/.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+# Web
+web/node_modules/
+web/dist/
+web/.tanstack/
+# Env
+.env
+*.log
